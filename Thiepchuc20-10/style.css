@@ -1,0 +1,1152 @@
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffcc02 100%);
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+}
+
+/* Thiệp đóng */
+.card-closed {
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(45deg, #f8bbd9, #f48fb1);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #d4af37;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: cardGlow 3s ease-in-out infinite alternate, colorShift 8s ease-in-out infinite;
+}
+
+.card-closed:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    animation-play-state: paused;
+}
+
+@keyframes cardGlow {
+    0% {
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 20px rgba(248, 187, 217, 0.4);
+    }
+    100% {
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 40px rgba(248, 187, 217, 0.8);
+    }
+}
+
+@keyframes colorShift {
+    0% {
+        background: linear-gradient(45deg, #f8bbd9, #f48fb1);
+    }
+    25% {
+        background: linear-gradient(45deg, #fce4ec, #f8bbd9);
+    }
+    50% {
+        background: linear-gradient(45deg, #f48fb1, #e1bee7);
+    }
+    75% {
+        background: linear-gradient(45deg, #f8bbd9, #fce4ec);
+    }
+    100% {
+        background: linear-gradient(45deg, #f8bbd9, #f48fb1);
+    }
+}
+
+.card-closed.hidden {
+    display: none;
+}
+
+.cover-date {
+    font-size: 32px;
+    color: #fce4ec;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: dateGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes dateGlow {
+    0% {
+        color: #fce4ec;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px rgba(252, 228, 236, 0.6);
+    }
+    100% {
+        color: #ffffff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.cover-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.3;
+    z-index: 2;
+    position: relative;
+}
+
+.cover-decoration {
+    margin: 20px 0;
+    z-index: 2;
+    position: relative;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.teacher-student-scene {
+    animation: gentleSway 4s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+    0%, 100% {
+        transform: translateY(0px) rotate(-1deg);
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    }
+    50% {
+        transform: translateY(-3px) rotate(1deg);
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 1));
+    }
+}
+
+/* Hiệu ứng nhân vật từ từ hiện ra */
+.teacher-figure * {
+    animation: characterAppear 2.5s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.student-figure-1 * {
+    animation: characterAppear 2.5s ease-out forwards;
+    animation-delay: 0.8s;
+}
+
+.student-figure-2 * {
+    animation: characterAppear 2.5s ease-out forwards;
+    animation-delay: 1.3s;
+}
+
+/* Hiệu ứng hoa từ từ hiện ra */
+.flower-group-1 * {
+    animation: flowerBloom 2s ease-out forwards;
+    animation-delay: 1.8s;
+}
+
+.flower-group-2 * {
+    animation: flowerBloom 2s ease-out forwards;
+    animation-delay: 2.2s;
+}
+
+.flower-group-3 * {
+    animation: flowerBloom 2s ease-out forwards;
+    animation-delay: 2.6s;
+}
+
+.leaf-1 {
+    animation: leafGrow 1.5s ease-out forwards;
+    animation-delay: 3s;
+}
+
+.leaf-2 {
+    animation: leafGrow 1.5s ease-out forwards;
+    animation-delay: 3.2s;
+}
+
+.leaf-3 {
+    animation: leafGrow 1.5s ease-out forwards;
+    animation-delay: 3.4s;
+}
+
+.ribbon {
+    animation: ribbonTie 1s ease-out forwards;
+    animation-delay: 3.6s;
+}
+
+/* Hiệu ứng đồ dùng học tập */
+.book-1, .book-2, .book-3, .book-4, .big-book-1, .big-book-2, .big-book-3, .big-book-4, .big-book-5 {
+    animation: bookStack 1.5s ease-out forwards;
+    animation-delay: 2s;
+}
+
+.book-spine-1, .book-spine-2, .book-spine-3, .big-book-spine-1, .big-book-spine-2, .big-book-spine-3, .big-book-spine-4 {
+    animation: spineAppear 1s ease-out forwards;
+    animation-delay: 2.3s;
+}
+
+.book-title-1, .book-title-2, .book-title-3 {
+    animation: titleFade 1s ease-out forwards;
+    animation-delay: 2.5s;
+}
+
+.pen-1, .pen-2, .big-pen-1, .big-pen-2, .big-pen-3 {
+    animation: penDrop 1.2s ease-out forwards;
+    animation-delay: 2.8s;
+}
+
+.pen-tip-1, .pen-tip-2, .big-pen-tip-1, .big-pen-tip-2, .big-pen-tip-3 {
+    animation: tipGlow 1s ease-out forwards;
+    animation-delay: 3s;
+}
+
+.pen-clip-1, .big-pen-clip-1 {
+    animation: clipShine 0.8s ease-out forwards;
+    animation-delay: 3.2s;
+}
+
+.blackboard, .blackboard-surface, .big-blackboard, .big-blackboard-surface {
+    animation: boardSlide 1.5s ease-out forwards;
+    animation-delay: 1.5s;
+}
+
+.board-frame {
+    animation: frameAppear 1s ease-out forwards;
+    animation-delay: 1.8s;
+}
+
+.board-text-1, .board-text-2, .board-text-3, .big-board-text-1, .big-board-text-2, .big-board-text-3, .big-board-text-4 {
+    animation: textWrite 2s ease-out forwards;
+    animation-delay: 2.2s;
+}
+
+.chalk-1, .chalk-2, .big-chalk-1, .big-chalk-2, .big-chalk-3 {
+    animation: chalkRoll 1s ease-out forwards;
+    animation-delay: 3.8s;
+}
+
+.small-flower-1, .small-flower-4, .big-flower-1, .big-flower-2, .big-flower-3 {
+    animation: smallFlowerBloom 1.5s ease-out forwards;
+    animation-delay: 4s;
+}
+
+.grass-1, .grass-4, .grass-5, .grass-9 {
+    animation: grassSway 3s ease-in-out infinite, grassAppear 1s ease-out forwards;
+    animation-delay: 4.2s, 4.2s;
+}
+
+/* Hiệu ứng trái tim bay */
+.heart-1 {
+    animation: heartFloat 3s ease-in-out infinite, heartAppear 1s ease-out forwards;
+    animation-delay: 5s, 5s;
+}
+
+.heart-2 {
+    animation: heartFloat 3s ease-in-out infinite, heartAppear 1s ease-out forwards;
+    animation-delay: 5.3s, 5.3s;
+}
+
+.heart-3 {
+    animation: heartFloat 3s ease-in-out infinite, heartAppear 1s ease-out forwards;
+    animation-delay: 5.6s, 5.6s;
+}
+
+.heart-4 {
+    animation: heartFloat 3s ease-in-out infinite, heartAppear 1s ease-out forwards;
+    animation-delay: 5.9s, 5.9s;
+}
+
+.heart-5 {
+    animation: heartFloat 3s ease-in-out infinite, heartAppear 1s ease-out forwards;
+    animation-delay: 6.2s, 6.2s;
+}
+
+@keyframes characterAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(20px);
+    }
+    60% {
+        opacity: 0.8;
+        transform: scale(1.1) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+    }
+}
+
+@keyframes flowerBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.2) rotate(-90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes leafGrow {
+    0% {
+        opacity: 0;
+        transform: scale(0) translateY(10px);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1) translateY(0px);
+    }
+}
+
+@keyframes ribbonTie {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes heartAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.1);
+    }
+}
+
+@keyframes treeGrow {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes leafAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    60% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes smallFlowerBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-90deg);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.3) rotate(-45deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes bigFlowerBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    40% {
+        opacity: 0.6;
+        transform: scale(1.4) rotate(-90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes stemGrow {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes grassAppear {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes grassSway {
+    0%, 100% {
+        transform: scaleY(1) rotate(-2deg);
+    }
+    50% {
+        transform: scaleY(1.1) rotate(2deg);
+    }
+}
+
+@keyframes bookStack {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+    }
+    60% {
+        opacity: 0.8;
+        transform: translateY(-2px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1);
+    }
+}
+
+@keyframes spineAppear {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes titleFade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes penDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) rotate(-45deg);
+    }
+    70% {
+        opacity: 0.9;
+        transform: translateY(2px) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes tipGlow {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes clipShine {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes boardSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px) rotate(-5deg);
+    }
+    60% {
+        opacity: 0.8;
+        transform: translateX(3px) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px) rotate(0deg);
+    }
+}
+
+@keyframes frameAppear {
+    0% {
+        opacity: 0;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+    }
+    100% {
+        opacity: 1;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes textWrite {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes chalkRoll {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px) rotate(-180deg);
+    }
+    70% {
+        opacity: 0.8;
+        transform: translateX(2px) rotate(-20deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px) rotate(0deg);
+    }
+}
+
+/* Hiệu ứng lấp lánh */
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    animation: sparkle 2s linear infinite;
+    box-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ffcc02;
+}
+
+@keyframes sparkle {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+        background: #fff;
+    }
+    25% {
+        transform: scale(1.2) rotate(90deg);
+        opacity: 1;
+        background: #ff69b4;
+    }
+    50% {
+        transform: scale(1) rotate(180deg);
+        opacity: 1;
+        background: #ffcc02;
+    }
+    75% {
+        transform: scale(1.5) rotate(270deg);
+        opacity: 1;
+        background: #ff6b35;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+        background: #fff;
+    }
+}
+
+/* Hiệu ứng emoji bay */
+.floating-emojis {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: emojiFloat 4s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+@keyframes emojiFloat {
+    0% {
+        transform: translateY(500px) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(250px) rotate(180deg) scale(1.2);
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng bong bóng */
+.bubbles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.3), rgba(255, 105, 180, 0.2));
+    animation: bubbleFloat 6s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(100%) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50%) scale(1);
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20%) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng rung lắc vui nhộn */
+.shake-fun {
+    animation: shakeFun 0.5s ease-in-out;
+}
+
+@keyframes shakeFun {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    10% { transform: translateX(-3px) rotate(-1deg); }
+    20% { transform: translateX(3px) rotate(1deg); }
+    30% { transform: translateX(-3px) rotate(-1deg); }
+    40% { transform: translateX(3px) rotate(1deg); }
+    50% { transform: translateX(-2px) rotate(-0.5deg); }
+    60% { transform: translateX(2px) rotate(0.5deg); }
+    70% { transform: translateX(-1px) rotate(-0.5deg); }
+    80% { transform: translateX(1px) rotate(0.5deg); }
+    90% { transform: translateX(-1px) rotate(0deg); }
+}
+
+/* Hiệu ứng bounce vui nhộn */
+.bounce-fun {
+    animation: bounceFun 0.8s ease-in-out;
+}
+
+@keyframes bounceFun {
+    0% { transform: scale(1) translateY(0); }
+    20% { transform: scale(1.1) translateY(-10px); }
+    40% { transform: scale(0.95) translateY(5px); }
+    60% { transform: scale(1.05) translateY(-3px); }
+    80% { transform: scale(0.98) translateY(1px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* Hiệu ứng xoay vui nhộn */
+.spin-fun {
+    animation: spinFun 1s ease-in-out;
+}
+
+@keyframes spinFun {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(0.9); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Hiệu ứng nhấp nháy màu sắc */
+.color-flash {
+    animation: colorFlash 2s ease-in-out infinite;
+}
+
+@keyframes colorFlash {
+    0% { background: linear-gradient(45deg, #f8bbd9, #f48fb1); }
+    20% { background: linear-gradient(45deg, #ff6b35, #f7931e); }
+    40% { background: linear-gradient(45deg, #4caf50, #8bc34a); }
+    60% { background: linear-gradient(45deg, #2196f3, #03a9f4); }
+    80% { background: linear-gradient(45deg, #9c27b0, #e91e63); }
+    100% { background: linear-gradient(45deg, #f8bbd9, #f48fb1); }
+}
+
+/* Hiệu ứng confetti */
+.confetti {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: confettiFall 3s linear infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(600px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng sóng âm thanh */
+.sound-wave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: soundWave 2s ease-out infinite;
+}
+
+@keyframes soundWave {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+    }
+}
+
+/* Hiệu ứng viền chạy */
+.card-closed::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+    border-radius: 22px;
+    z-index: -1;
+    animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% {
+        background: linear-gradient(45deg, #f8bbd9, #f48fb1, #fce4ec, #f8bbd9);
+    }
+    25% {
+        background: linear-gradient(135deg, #f48fb1, #fce4ec, #f8bbd9, #f48fb1);
+    }
+    50% {
+        background: linear-gradient(225deg, #fce4ec, #f8bbd9, #f48fb1, #fce4ec);
+    }
+    75% {
+        background: linear-gradient(315deg, #f8bbd9, #f48fb1, #fce4ec, #f8bbd9);
+    }
+    100% {
+        background: linear-gradient(45deg, #f8bbd9, #f48fb1, #fce4ec, #f8bbd9);
+    }
+}
+
+.open-button {
+    background: #fce4ec;
+    color: #333;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 35px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+    animation: pulse 2s ease-in-out infinite, buttonColorShift 6s ease-in-out infinite;
+}
+
+.open-button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes buttonColorShift {
+    0% {
+        background: #fce4ec;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(252, 228, 236, 0.4);
+    }
+    50% {
+        background: #f8bbd9;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), 0 0 25px rgba(248, 187, 217, 0.6);
+    }
+    100% {
+        background: #fce4ec;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(252, 228, 236, 0.4);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Hiệu ứng hoa bay trên bìa */
+.floating-flowers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.flower {
+    position: absolute;
+    font-size: 20px;
+    animation: float-down 4s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float-down {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(450px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Thiệp mở */
+.card-open {
+    width: 100%;
+    min-height: 600px;
+    background: linear-gradient(135deg, #fff8e1, #fffde7);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    box-sizing: border-box;
+    border: 3px solid #d4af37;
+    position: relative;
+    overflow: hidden;
+    display: none;
+}
+
+.card-open.visible {
+    display: block;
+    animation: openCard 0.8s ease-out;
+}
+
+@keyframes openCard {
+    0% {
+        transform: scale(0.8) rotateY(-90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-number {
+    background: #ff6b35;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: bold;
+    color: #d32f2f;
+    margin-bottom: 20px;
+}
+
+.page-content {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-message {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+.sender-info {
+    text-align: right;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #d4af37;
+}
+
+.sender-name {
+    font-size: 16px;
+    font-style: italic;
+    color: #666;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.nav-button {
+    background: #ff6b35;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-button:hover {
+    background: #e55a2b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-indicator {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.3s ease;
+}
+
+.dot.active {
+    background: #ff6b35;
+}
+
+/* Hiệu ứng pháo hoa */
+.fireworks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 20px;
+    top: 0;
+    left: 0;
+}
+
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.share-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.share-button:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+.toast {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.close-button {
+    background: #666;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.close-button:hover {
+    background: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .card-closed {
+        height: 350px;
+    }
+
+    .cover-title {
+        font-size: 22px;
+    }
+
+    .cover-decoration {
+        font-size: 45px;
+    }
+
+    .open-button {
+        font-size: 16px;
+        padding: 12px 24px;
+    }
+
+    .card-open {
+        padding: 25px;
+        min-height: 450px;
+    }
+
+    .page-message {
+        font-size: 16px;
+    }
+}
